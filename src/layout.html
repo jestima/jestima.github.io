@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{TITLE}}</title>
+	<meta name="description" content="{{DESCRIPTION}}">
+	<meta name="author" content="Jacinto Estima">
+	<link rel="canonical" href="https://jestima.github.io/{{PAGE_URL}}">
+	<link rel="icon" href="https://www.uc.pt/static/images/favicon.ico?v=20210525">
+
+	<meta property="og:type" content="profile">
+	<meta property="og:title" content="{{TITLE}}">
+	<meta property="og:description" content="{{DESCRIPTION}}">
+	<meta property="og:url" content="https://jestima.github.io/{{PAGE_URL}}">
+	<meta property="og:image" content="https://jestima.github.io/jestima.jpg">
+	<meta name="twitter:card" content="summary">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+	<link rel="stylesheet" href="assets/style.css?v={{ASSET_VERSION}}">
+	<script>document.documentElement.classList.add('js');</script>
+	<script src="assets/site.js?v={{ASSET_VERSION}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+	<nav class="nav wrap" aria-label="Main">
+		<a class="brand" href="index.html">Jacinto Estima</a>
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+			<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+		</button>
+		<div class="nav-links" id="nav-links">
+{{NAV}}
+		</div>
+	</nav>
+</header>
+
+<main id="content">
+{{CONTENT}}
+</main>
+
+<footer class="site-footer">
+	<div class="wrap footer-grid">
+		<div>
+			<strong class="footer-name">Jacinto Estima</strong><br>
+			CISUC/DEI, University of Coimbra<br>
+			Rua Sílvio Lima, Univ. Coimbra - Pólo II · 3030-790 Coimbra, Portugal<br>
+			Office D1.12
+		</div>
+		<div class="footer-links">
+			<a href="{{EMAIL_HREF}}">{{EMAIL}}</a>
+			<a href="https://orcid.org/0000-0001-8837-4637">ORCID 0000-0001-8837-4637</a>
+			<a href="https://scholar.google.com/citations?hl=en&amp;user=R2B5UO4AAAAJ">Google Scholar</a>
+			<a href="https://github.com/jestima">GitHub</a>
+		</div>
+		<div class="footer-updated">Last updated: {{LAST_UPDATED}}</div>
+	</div>
+</footer>
+</body>
+</html>

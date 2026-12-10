@@ -1,0 +1,27 @@
+---
+title: Publications | Jacinto Estima
+description: Publications by Jacinto Estima: journal papers, conference papers, book chapters and reports on machine learning, GIScience, volunteered geographic information, ports and logistics.
+nav: publications
+---
+<div class="wrap page">
+	<div class="page-head">
+		<div>
+			<h1>Publications</h1>
+			<p class="lead">{{COUNT_TOTAL}} publications and a PhD thesis. Also on <a href="https://scholar.google.com/citations?hl=en&amp;user=R2B5UO4AAAAJ">Google Scholar</a> and <a href="https://orcid.org/0000-0001-8837-4637">ORCID</a>.</p>
+		</div>
+		<a class="btn" href="publications.bib" download>Download all (BibTeX)</a>
+	</div>
+
+	<div class="filters js-only">
+		<div class="chip-group" role="group" aria-label="Filter by type">
+			{{TYPE_FILTERS}}
+		</div>
+		<div class="search">
+			<label for="pub-search">Search title, author or venue</label>
+			<input id="pub-search" type="search" placeholder="e.g. digital twin, RiverCure, IEEE" autocomplete="off">
+		</div>
+	</div>
+	<p class="filter-status js-only" id="pub-status" aria-live="polite"></p>
+
+	{{PUBLICATIONS_LIST}}
+</div>
