@@ -371,6 +371,7 @@ name          = "João Barata"
 title         = "Deep Learning for Remote Sensing Image Captioning"
 institution   = "IST"
 cosupervisors = ["Prof. Bruno Martins"]
+url           = "https://scholar.tecnico.ulisboa.pt/records/CKQd4fIaej22zngSnv3qoBXRfnBXeQDOKvF2"
 
 # ---- 2020 ----
 
@@ -396,13 +397,6 @@ title         = "Integração de dados para construção de gazetteers"
 institution   = "IST"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-a/dissertacao/1128253548922122"
-
-[[msc]]
-year          = 2020
-name          = "Marcos Barata"
-title         = "Hybrid Approaches for Spatial Data Interpolation"
-institution   = "IST"
-cosupervisors = ["Prof. Bruno Martins"]
 
 [[msc]]
 year          = 2020
@@ -435,6 +429,7 @@ year          = 2019
 name          = "Cinthya Bittencourt"
 title         = "Open government data and the awareness of public investment"
 institution   = "Universidade Europeia"
+url           = "https://comum.rcaap.pt/entities/publication/c92f40af-ab5e-4178-8986-9cbb55e9a241"
 
 [[msc]]
 year          = 2019
