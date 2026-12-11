@@ -34,7 +34,7 @@ acronym = "Estrela Twin"
 title   = "A Digital Twin for Local Food Supply Chains in Estrela UNESCO Global Geopark"
 summary = "A digital twin for local food supply chains in the Estrela UNESCO Global Geopark."
 url     = "https://www.cisuc.uc.pt/en/projects/estrela-twin"
-funding = "€ 837.580,00"
+funding = "€ 20.000,00"
 status  = "ongoing"
 
 [[project]]
@@ -51,6 +51,7 @@ acronym = "ZEROLOG"
 title   = "Carbon Footprint Calculator para Logística"
 summary = "A carbon footprint calculator for logistics operations."
 url     = "https://www.cisuc.uc.pt/projects/zerolog-carbon-footprint-calculator-para-logistica"
+funding = "€ 248.258,48"
 status  = "ongoing"
 
 [[project]]
@@ -58,7 +59,7 @@ acronym = "N-GenERP"
 title   = "Nova Geração de ERP Potenciado por Insights de Mercado"
 summary = "A next-generation ERP driven by market insights."
 url     = "https://www.cisuc.uc.pt/en/projects/n-generp-nova-geracao-de-erp-potenciado-por-insights-de-mercado"
-funding = "€ 20.000,00"
+funding = "€ 158.517,80"
 status  = "ongoing"
 
 [[project]]
