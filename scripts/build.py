@@ -485,6 +485,23 @@ def read_page(path):
     return meta, text[m.end():]
 
 
+def explain_acronyms(content):
+    """Inside each <section> with a <dl class="glossary">, wrap the programme acronyms
+    in the course list, e.g. "(MEI, MES)", in <abbr title="..."> using that glossary."""
+    def per_section(m):
+        sec = m.group(0)
+        terms = dict(re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", sec, flags=re.S))
+        if not terms:
+            return sec
+        def wrap(par):
+            inner = re.sub(r"\b(" + "|".join(map(re.escape, sorted(terms, key=len, reverse=True))) + r")\b",
+                           lambda t: f'<abbr title="{html.escape(html.unescape(terms[t.group(1)]), quote=True)}">{t.group(1)}</abbr>',
+                           par.group(1))
+            return f"({inner})</li>"
+        return re.sub(r"\(([^()<]*)\)</li>", wrap, sec)
+    return re.sub(r"<section\b.*?</section>", per_section, content, flags=re.S)
+
+
 def entities(s):
     return "".join(f"&#{ord(c)};" for c in s)
 
@@ -557,7 +574,7 @@ def build():
     for page in pages:
         meta, body = read_page(page)
         where = str(page.relative_to(ROOT))
-        content = fill(body, values, where)
+        content = explain_acronyms(fill(body, values, where))
         page_url = "" if page.name == "index.html" else page.name
         full = fill(layout, {**values,
                              "TITLE": esc(meta.get("title", "Jacinto Estima")),
