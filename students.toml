@@ -290,6 +290,13 @@ title         = "Object detection"
 institution   = "IADE-UE"
 cosupervisors = ["Prof. Edirlei Lima"]
 
+[[msc]]
+year          = 2023
+name          = "Catarina Gatinho"
+title       = "Toponym disambiguation with contextual embeddings"
+institution   = "IST"
+cosupervisors = ["Prof. Bruno Martins"]
+
 # ---- 2022 ----
 
 [[msc]]
@@ -303,13 +310,6 @@ cosupervisors = ["Prof. Bruno Martins"]
 year          = 2022
 name          = "Miguel Gonçalves"
 title         = "Transformer Models for Remote Sensing Image Segmentation"
-institution   = "IST"
-cosupervisors = ["Prof. Bruno Martins"]
-
-[[msc]]
-year          = 2022
-name          = "Catarina Gatinho"
-# title       = "..."   ← thesis title missing
 institution   = "IST"
 cosupervisors = ["Prof. Bruno Martins"]
 
