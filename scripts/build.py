@@ -3,9 +3,9 @@
 
     python3 scripts/build.py
 
-Reads publications.bib and the pages in src/pages/, wraps each page in
+Reads publications.bib, projects.toml and the pages in src/pages/, wraps each page in
 src/layout.html, and writes the finished static site to _site/.
-Uses only the Python standard library, so nothing needs installing.
+Uses only the Python standard library (3.11 or newer), so nothing needs installing.
 The GitHub Action in .github/workflows/pages.yml runs this on every push.
 """
 import datetime
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "_site"
 BIB = ROOT / "publications.bib"
+PROJECTS = ROOT / "projects.toml"
 SITE_URL = "https://jestima.github.io/"
 
 ME = "Estima, J."                      # highlighted in author lists
@@ -421,6 +422,55 @@ def type_filters(counts):
     return "\n\t\t\t".join(out)
 
 
+# --------------------------------------------------------------------------- projects
+def load_projects():
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        raise BuildError("reading projects.toml needs Python 3.11 or newer (python3 --version)")
+    try:
+        data = tomllib.loads(PROJECTS.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as err:
+        raise BuildError(f"projects.toml: {err}")
+    projects = data.get("project", [])
+    for i, p in enumerate(projects, 1):
+        name = p.get("acronym", f"project #{i}")
+        for k in ("acronym", "title", "url", "status"):
+            if not str(p.get(k, "")).strip():
+                raise BuildError(f"projects.toml: {name} is missing '{k}'")
+        if p["status"] not in ("ongoing", "closed"):
+            raise BuildError(f'projects.toml: {name} has status "{p["status"]}"; use "ongoing" or "closed"')
+    return projects
+
+
+def project_tiles(projects):
+    shown = [p for p in projects if p["status"] == "ongoing" and p.get("home", True)]
+    out = ['<div class="tiles">']
+    for p in shown:
+        text = p.get("summary") or p["title"]
+        out.append(f'\t<a class="tile" href="{esc(p["url"])}"><strong>{esc(p["acronym"])}</strong>'
+                   f'<span>{esc(text)}</span></a>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def project_list(projects, status):
+    items = [p for p in projects if p["status"] == status]
+    if not items:
+        return "<p>None at the moment.</p>"
+    out = ['<ul class="projects">']
+    for p in items:
+        role = f' <span class="tag">{esc(p["role"])}</span>' if p.get("role") else ""
+        meta = [esc(p["grant"])] if p.get("grant") else []
+        if p.get("funding"):
+            meta.append(f'Funding: {esc(p["funding"])}')
+        meta_html = f'<span class="proj-meta">{" · ".join(meta)}</span>' if meta else ""
+        out.append(f'\t<li><a href="{esc(p["url"])}"><strong>{esc(p["acronym"])}</strong> – {esc(p["title"])}</a>'
+                   f'{role}{meta_html}</li>')
+    out.append("</ul>")
+    return "\n".join(out)
+
+
 # --------------------------------------------------------------------------- pages
 def read_page(path):
     text = path.read_text(encoding="utf-8")
@@ -472,7 +522,14 @@ def build():
     has_cv = (ROOT / CV_FILE).exists()
     today = datetime.date.today()
 
+    projects = load_projects()
     values = {
+        "PROJECTS_HOME": project_tiles(projects),
+        "PROJECTS_ONGOING": project_list(projects, "ongoing"),
+        "PROJECTS_CLOSED": project_list(projects, "closed"),
+        "COUNT_PROJECTS": str(len(projects)),
+        "COUNT_PROJECTS_ONGOING": str(sum(p["status"] == "ongoing" for p in projects)),
+        "COUNT_PROJECTS_CLOSED": str(sum(p["status"] == "closed" for p in projects)),
         "PUBLICATIONS_LIST": publications_list(entries),
         "SELECTED_PUBLICATIONS": selected_list(entries),
         "TYPE_FILTERS": type_filters(counts),
@@ -524,7 +581,7 @@ def build():
         encoding="utf-8")
 
     print(f"Built {len(pages)} pages into {OUT.relative_to(ROOT)}/ from {len(entries)} BibTeX entries "
-          f"({', '.join(f'{k}: {v}' for k, v in sorted(counts.items()))}).")
+          f"({', '.join(f'{k}: {v}' for k, v in sorted(counts.items()))}) and {len(projects)} projects.")
 
 
 if __name__ == "__main__":

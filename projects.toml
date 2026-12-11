@@ -1,0 +1,175 @@
+# Research projects of Jacinto Estima
+# ------------------------------------------------------------
+# This file feeds the "Ongoing projects" cards on the home page and the
+# Projects page. After editing it, push to GitHub: the site is rebuilt
+# automatically.
+#
+# One [[project]] block per project. Fields:
+#   acronym  short name, shown in bold                       (required)
+#   title    full title, shown on the Projects page          (required)
+#   url      project page                                    (required)
+#   status   "ongoing" or "closed"                           (required)
+#   summary  one sentence for the home page card             (optional)
+#   grant    funding programme / reference                   (optional)
+#   funding  amount, e.g. "€ 249.955,20"                      (optional)
+#   role     your role if not team member, e.g. "Co-PI"      (optional)
+#   home     false hides an ongoing project from the home page (optional)
+#
+# When a project ends, change status to "closed" and move the block
+# to the top of the closed list. Projects appear in the order of this file.
+# ------------------------------------------------------------
+
+# ========================= Ongoing =========================
+
+[[project]]
+acronym = "DT4Rivers"
+title   = "River digital twins to improve knowledge of river processes, aid planning and risk management and to promote citizen engagement"
+summary = "River digital twins for planning, risk management and citizen engagement."
+url     = "https://www.cisuc.uc.pt/projects/river-digital-twins-to-improve-knowledge-of-river-processes-aid-planning-and-risk-management-and-to-promote-citizen-engagement"
+funding = "€ 249.955,20"
+status  = "ongoing"
+
+[[project]]
+acronym = "Estrela Twin"
+title   = "A Digital Twin for Local Food Supply Chains in Estrela UNESCO Global Geopark"
+summary = "A digital twin for local food supply chains in the Estrela UNESCO Global Geopark."
+url     = "https://www.cisuc.uc.pt/en/projects/estrela-twin"
+funding = "€ 837.580,00"
+status  = "ongoing"
+
+[[project]]
+acronym = "SenForFire"
+title   = "Wireless networks of low-cost sensors for the prevention and early detection of wildfires"
+summary = "Low-cost wireless sensor networks for wildfire prevention and early detection · Interreg Sudoe."
+url     = "https://www.cisuc.uc.pt/en/projects/SenForFire"
+grant   = "EU Interreg VI-B Sudoe (S1/1.1/E0040)"
+funding = "€ 200.000,00"
+status  = "ongoing"
+
+[[project]]
+acronym = "ZEROLOG"
+title   = "Carbon Footprint Calculator para Logística"
+summary = "A carbon footprint calculator for logistics operations."
+url     = "https://www.cisuc.uc.pt/projects/zerolog-carbon-footprint-calculator-para-logistica"
+status  = "ongoing"
+
+[[project]]
+acronym = "N-GenERP"
+title   = "Nova Geração de ERP Potenciado por Insights de Mercado"
+summary = "A next-generation ERP driven by market insights."
+url     = "https://www.cisuc.uc.pt/en/projects/n-generp-nova-geracao-de-erp-potenciado-por-insights-de-mercado"
+funding = "€ 20.000,00"
+status  = "ongoing"
+
+[[project]]
+acronym = "WearSysLab"
+title   = "Wearable Systems Lab"
+summary = "Wearable Systems Lab."
+url     = "https://www.cisuc.uc.pt/en/projects/wearsyslab-wearable-systems-lab"
+funding = "€ 8.000,00"
+status  = "ongoing"
+
+# ========================= Closed ==========================
+
+[[project]]
+acronym = "NEXUS"
+title   = "Innovation Pact – Digital and Green Transition for Transports, Logistics and Mobility"
+url     = "https://www.cisuc.uc.pt/en/projects/nexus-innovation-pact-digital-and-green-transition-for-transports-logistics-and-mobility"
+funding = "€ 6.219.926,00"
+status  = "closed"
+
+[[project]]
+acronym = "DikesFPro"
+title   = "Integrating data and models to understand Dikes Failure Processes"
+url     = "https://www.inesc-id.pt/projects/PR09016/"
+grant   = "FCT PTDC/ECI-EGC/7739/2020"
+funding = "€ 249.990,00"
+status  = "closed"
+
+[[project]]
+acronym = "FlorestaLimpa"
+title   = "Automated and participated surveillance of wildfire fuel management zones"
+url     = "https://www.inesc-id.pt/projects/PR09014/"
+grant   = "FCT PCIF/MOG/0161/2019"
+funding = "€ 284.906,87"
+role    = "Co-PI"
+status  = "closed"
+
+[[project]]
+acronym = "MATISSE"
+title   = "A Machine Learning-Based Forecasting System for Shellfish Safety"
+url     = "https://www.inesc-id.pt/projects/PR09002/"
+grant   = "FCT DSAIPA/DS/0026/2019"
+funding = "€ 220.093,90"
+status  = "closed"
+
+[[project]]
+acronym = "IDEAIS"
+title   = "Asistentes Inteligentes para las Infraestructuras de Datos Espaciales"
+url     = "https://www.cyted.org/es/ideais"
+grant   = "Red CYTED"
+status  = "closed"
+
+[[project]]
+acronym = "FireLoc"
+title   = "Where’s the Fire? Identification, positioning and monitoring forest fires with crowdsourced data"
+url     = "https://fireloc.org/"
+grant   = "FCT PCIF/MPG/0128/2017"
+funding = "€ 199.750,00"
+status  = "closed"
+
+[[project]]
+acronym = "MIMU"
+title   = "MIning MUlti-source and MUlti-modal geo-referenced information"
+url     = "https://www.inesc-id.pt/projects/II11038/"
+grant   = "FCT PTDC/CCI-CIF/32607/2017"
+funding = "€ 232.046,83"
+status  = "closed"
+
+[[project]]
+acronym = "WISDOM"
+title   = "Water Intelligence System Data"
+url     = "https://wisdom.ips.pt/"
+grant   = "FCT DSAIPA/DS/0089/2018"
+funding = "€ 288.450,00"
+status  = "closed"
+
+[[project]]
+acronym = "RiverCure"
+title   = "Curating and assimilating crowdsourced and authoritative data to reduce uncertainty in river flow modeling"
+url     = "https://www.inesc-id.pt/projects/II11041/"
+grant   = "FCT PTDC/CTA-OHR/29360/2017"
+funding = "€ 235.577,45"
+status  = "closed"
+
+[[project]]
+acronym = "DigCH"
+title   = "Digging into Early Colonial Mexico: A large-scale computational analysis of 16th century historical sources"
+url     = "https://www.lancaster.ac.uk/digging-ecm/"
+grant   = "T-AP HJ-253525"
+funding = "€ 62.400,00"
+status  = "closed"
+
+[[project]]
+acronym = "EPSSI"
+title   = "Exploring the Potential of the Sentinel missions Satellite Imagery"
+url     = "https://www.uc.pt/en/org/inescc/Projects/projects/EPSSI"
+grant   = "INESC Coimbra"
+funding = "€ 10.000,00"
+status  = "closed"
+
+[[project]]
+acronym = "GeoTimeLine"
+title   = "A system for multi-hazard event reconstruction in space and time"
+url     = "https://www.uc.pt/en/org/inescc/Projects/projects/GeoTimeLine"
+grant   = "INESC Coimbra"
+funding = "€ 10.000,00"
+status  = "closed"
+
+[[project]]
+acronym = "ExtremeCGI"
+title   = "Monitoring Extreme Events integrating Crowdsourced Geographic Information and Real-time Sensor Data"
+url     = "https://www.uc.pt/en/org/inescc/Projects/projects/ExtremeCGI"
+grant   = "INESC Coimbra"
+funding = "€ 10.000,00"
+status  = "closed"

@@ -1,8 +1,8 @@
 # jestima.github.io
 
 Página pessoal de Jacinto Estima. O site é gerado automaticamente a partir de
-`publications.bib` e dos ficheiros em `src/`, e publicado no GitHub Pages por
-uma GitHub Action.
+`publications.bib`, `projects.toml` e dos ficheiros em `src/`, e publicado no
+GitHub Pages por uma GitHub Action.
 
 ## Instalação (uma vez)
 
@@ -19,11 +19,12 @@ uma GitHub Action.
 
 ```
 publications.bib          ← todas as publicações (a única fonte da lista)
+projects.toml             ← todos os projetos (cartões da página inicial e página de projetos)
 src/layout.html           ← cabeçalho, menu e rodapé comuns a todas as páginas
 src/pages/index.html      ← página inicial (notícias, temas, projetos)
 src/pages/publications.html
 src/pages/students.html   ← orientações (PhD e MSc)
-src/pages/projects.html
+src/pages/projects.html   ← moldura da página; as listas vêm do projects.toml
 src/pages/teaching.html
 src/pages/service.html
 src/assets/style.css      ← aspeto
@@ -53,6 +54,14 @@ sozinhas, e o botão "Copy APA" de cada entrada também é gerado a partir do
 palavra e nomes próprios com maiúscula): o site usa o título tal como está no
 `.bib`, por isso é aí que se acerta, se quiseres.
 
+**Acrescentar ou terminar um projeto.** Em `projects.toml`, copia um bloco
+`[[project]]` e preenche os campos (a lista dos campos está no topo do ficheiro).
+Quando um projeto termina, muda `status = "ongoing"` para `status = "closed"` e
+move o bloco para o início da lista de fechados. Os cartões da página inicial
+mostram os projetos em curso (o texto vem de `summary`), e as contagens de
+projetos atualizam-se sozinhas. Para esconder um projeto em curso da página
+inicial, junta `home = false`.
+
 **Acrescentar uma notícia.** Em `src/pages/index.html`, copia um `<li>` da
 lista "News" para o topo e altera a data e o texto.
 
@@ -69,11 +78,15 @@ python3 scripts/build.py
 python3 -m http.server -d _site 8000
 ```
 
+O script precisa de Python 3.11 ou mais recente (`python3 --version`), por
+causa da leitura do `projects.toml`. No GitHub isso já está garantido.
+
 Depois abre http://localhost:8000.
 
 ## Se a Action falhar
 
 Abre a execução no separador **Actions**. O passo "Build the site" diz o erro e
 a linha do `publications.bib` (por exemplo, uma chaveta por fechar ou uma
-entrada sem ano). Corrige, faz push e o site volta a ser gerado. Enquanto
+entrada sem ano) ou o projeto do `projects.toml` com problema (por exemplo, um
+campo em falta ou aspas por fechar). Corrige, faz push e o site volta a ser gerado. Enquanto
 houver erro, fica publicada a última versão que funcionou.
