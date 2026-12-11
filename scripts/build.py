@@ -3,7 +3,7 @@
 
     python3 scripts/build.py
 
-Reads publications.bib, projects.toml and the pages in src/pages/, wraps each page in
+Reads publications.bib, projects.toml, students.toml and the pages in src/pages/, wraps each page in
 src/layout.html, and writes the finished static site to _site/.
 Uses only the Python standard library (3.11 or newer), so nothing needs installing.
 The GitHub Action in .github/workflows/pages.yml runs this on every push.
@@ -21,6 +21,7 @@ SRC = ROOT / "src"
 OUT = ROOT / "_site"
 BIB = ROOT / "publications.bib"
 PROJECTS = ROOT / "projects.toml"
+STUDENTS = ROOT / "students.toml"
 SITE_URL = "https://jestima.github.io/"
 
 ME = "Estima, J."                      # highlighted in author lists
@@ -424,14 +425,7 @@ def type_filters(counts):
 
 # --------------------------------------------------------------------------- projects
 def load_projects():
-    try:
-        import tomllib
-    except ModuleNotFoundError:
-        raise BuildError("reading projects.toml needs Python 3.11 or newer (python3 --version)")
-    try:
-        data = tomllib.loads(PROJECTS.read_text(encoding="utf-8"))
-    except tomllib.TOMLDecodeError as err:
-        raise BuildError(f"projects.toml: {err}")
+    data = load_toml(PROJECTS)
     projects = data.get("project", [])
     for i, p in enumerate(projects, 1):
         name = p.get("acronym", f"project #{i}")
@@ -468,6 +462,86 @@ def project_list(projects, status):
         out.append(f'\t<li><a href="{esc(p["url"])}"><strong>{esc(p["acronym"])}</strong> – {esc(p["title"])}</a>'
                    f'{role}{meta_html}</li>')
     out.append("</ul>")
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------- students
+def load_toml(path):
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        raise BuildError(f"reading {path.name} needs Python 3.11 or newer (python3 --version)")
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as err:
+        raise BuildError(f"{path.name}: {err}")
+
+
+def load_students():
+    data = load_toml(STUDENTS)
+    phd, msc = data.get("phd", []), data.get("msc", [])
+    for kind, items in (("phd", phd), ("msc", msc)):
+        for i, st in enumerate(items, 1):
+            who = st.get("name", f"{kind} entry #{i}")
+            for k in ("name", "institution") + (("year",) if kind == "msc" else ()):
+                if not str(st.get(k, "")).strip():
+                    raise BuildError(f"students.toml: [[{kind}]] {who} is missing '{k}'")
+            if "year" in st and not re.fullmatch(r"\d{4}", str(st["year"])):
+                raise BuildError(f"students.toml: [[{kind}]] {who}: year must be four digits, without quotes")
+            if st.get("status") not in (None, "ongoing", "completed"):
+                raise BuildError(f'students.toml: [[{kind}]] {who}: status must be "ongoing" or "completed"')
+            if not isinstance(st.get("cosupervisors", []), list):
+                raise BuildError(f'students.toml: [[{kind}]] {who}: cosupervisors must be a list, e.g. ["Prof. A"]')
+    return phd, msc
+
+
+def join_names(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def student_item(st, kind):
+    parts = [esc(st["name"])]
+    if st.get("title"):
+        title = f"<i>{esc(st['title'])}</i>"
+        parts.append(f'<a href="{esc(st["url"])}">{title}</a>' if st.get("url") else title)
+    elif kind == "phd" and st.get("status") == "ongoing":
+        parts.append("<i>thesis title to be defined</i>")
+    parts.append(esc(st["institution"]))
+    notes = []
+    if st.get("status") == "ongoing" and kind != "phd":  # PhD students are already grouped as ongoing
+        notes.append("ongoing")
+    elif st.get("status") == "completed" and kind == "phd":
+        notes.append(f"successfully defended in {st['year']}" if st.get("year") else "successfully defended")
+    if st.get("cosupervisors"):
+        notes.append("co-supervised with " + esc(join_names(st["cosupervisors"])))
+    if st.get("note"):
+        notes.append(esc(st["note"]))
+    note = f" (<i>{' &#8226; '.join(notes)}</i>)" if notes else ""
+    return "<li>" + ", ".join(parts) + note + "</li>"
+
+
+def phd_list(phd):
+    """Two groups, laid out like the MSc year blocks: ongoing first, then completed (newest first)."""
+    ongoing = [s for s in phd if s.get("status") != "completed"]
+    done = sorted((s for s in phd if s.get("status") == "completed"), key=lambda s: -int(s.get("year", 0)))
+    out = []
+    for label, group in (("Ongoing", ongoing), ("Completed", done)):
+        if not group:
+            continue
+        out.append(f'<div class="year-block">\n\t<h3 class="year">{label} <span class="group-count">{len(group)}</span></h3>\n\t<ul class="people">')
+        out += ["\t\t" + student_item(s, "phd") for s in group]
+        out.append("\t</ul>\n</div>")
+    return "\n".join(out)
+
+
+def msc_list(msc):
+    years = sorted({int(s["year"]) for s in msc}, reverse=True)
+    out = []
+    for y in years:
+        group = [s for s in msc if int(s["year"]) == y]
+        out.append(f'<div class="year-block">\n\t<h3 class="year">{y} <span class="group-count">{len(group)}</span></h3>\n\t<ul class="people">')
+        out += ["\t\t" + student_item(s, "msc") for s in group]
+        out.append("\t</ul>\n</div>")
     return "\n".join(out)
 
 
@@ -533,14 +607,14 @@ def build():
         counts[fid] = counts.get(fid, 0) + 1
 
     pages = sorted((SRC / "pages").glob("*.html"))
-    students_src = (SRC / "pages" / "students.html").read_text(encoding="utf-8")
-    phd_block = students_src.split('id="phd-list"', 1)[-1].split("</ul>", 1)[0] if 'id="phd-list"' in students_src else ""
-    msc_block = students_src.split('id="msc-list"', 1)[-1].split("</section>", 1)[0] if 'id="msc-list"' in students_src else ""
     has_cv = (ROOT / CV_FILE).exists()
     today = datetime.date.today()
 
     projects = load_projects()
+    phd, msc = load_students()
     values = {
+        "PHD_LIST": phd_list(phd),
+        "MSC_LIST": msc_list(msc),
         "PROJECTS_HOME": project_tiles(projects),
         "PROJECTS_ONGOING": project_list(projects, "ongoing"),
         "PROJECTS_CLOSED": project_list(projects, "closed"),
@@ -555,8 +629,8 @@ def build():
         "COUNT_CONFERENCE": str(counts.get("conference", 0)),
         "COUNT_BOOK": str(counts.get("book", 0)),
         "COUNT_REPORT": str(counts.get("report", 0)),
-        "COUNT_PHD": str(phd_block.count("<li")),
-        "COUNT_MSC": str(msc_block.count("<li")),
+        "COUNT_PHD": str(len(phd)),
+        "COUNT_MSC": str(len(msc)),
         "EMAIL": entities(EMAIL),
         "EMAIL_HREF": entities("mailto:" + EMAIL),
         "CV_BUTTON": f'<a class="btn" href="{CV_FILE}">CV (PDF)</a>' if has_cv else "",
@@ -598,7 +672,8 @@ def build():
         encoding="utf-8")
 
     print(f"Built {len(pages)} pages into {OUT.relative_to(ROOT)}/ from {len(entries)} BibTeX entries "
-          f"({', '.join(f'{k}: {v}' for k, v in sorted(counts.items()))}) and {len(projects)} projects.")
+          f"({', '.join(f'{k}: {v}' for k, v in sorted(counts.items()))}), {len(projects)} projects "
+          f"and {len(phd)} PhD + {len(msc)} MSc students.")
 
 
 if __name__ == "__main__":

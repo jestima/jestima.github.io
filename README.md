@@ -1,7 +1,7 @@
 # jestima.github.io
 
 Página pessoal de Jacinto Estima. O site é gerado automaticamente a partir de
-`publications.bib`, `projects.toml` e dos ficheiros em `src/`, e publicado no
+`publications.bib`, `projects.toml`, `students.toml` e dos ficheiros em `src/`, e publicado no
 GitHub Pages por uma GitHub Action.
 
 ## Instalação (uma vez)
@@ -20,10 +20,11 @@ GitHub Pages por uma GitHub Action.
 ```
 publications.bib          ← todas as publicações (a única fonte da lista)
 projects.toml             ← todos os projetos (cartões da página inicial e página de projetos)
+students.toml             ← todos os alunos de doutoramento e mestrado
 src/layout.html           ← cabeçalho, menu e rodapé comuns a todas as páginas
 src/pages/index.html      ← página inicial (notícias, temas, projetos)
 src/pages/publications.html
-src/pages/students.html   ← orientações (PhD e MSc)
+src/pages/students.html   ← moldura da página; as listas vêm do students.toml
 src/pages/projects.html   ← moldura da página; as listas vêm do projects.toml
 src/pages/teaching.html
 src/pages/service.html
@@ -65,8 +66,12 @@ inicial, junta `home = false`.
 **Acrescentar uma notícia.** Em `src/pages/index.html`, copia um `<li>` da
 lista "News" para o topo e altera a data e o texto.
 
-**Acrescentar um aluno.** Em `src/pages/students.html`, acrescenta um `<li>` no
-ano certo. Os números de alunos na página inicial atualizam-se sozinhos.
+**Acrescentar um aluno.** Em `students.toml`, copia um bloco `[[msc]]` ou
+`[[phd]]` e preenche os campos (a lista dos campos está no topo do ficheiro).
+Os mestrados são agrupados por `year`; os doutoramentos em curso aparecem
+primeiro e os concluídos depois. Quando um doutoramento termina, muda
+`status = "ongoing"` para `status = "completed"` e junta `year = 2027`. Os
+números de alunos na página inicial atualizam-se sozinhos.
 
 **Pôr o CV.** Guarda o PDF como `files/CV_Jacinto_Estima.pdf`. O botão
 "CV (PDF)" e o link no menu aparecem automaticamente no próximo build.
@@ -87,6 +92,6 @@ Depois abre http://localhost:8000.
 
 Abre a execução no separador **Actions**. O passo "Build the site" diz o erro e
 a linha do `publications.bib` (por exemplo, uma chaveta por fechar ou uma
-entrada sem ano) ou o projeto do `projects.toml` com problema (por exemplo, um
+entrada sem ano) ou a entrada do `projects.toml` ou do `students.toml` com problema (por exemplo, um
 campo em falta ou aspas por fechar). Corrige, faz push e o site volta a ser gerado. Enquanto
 houver erro, fica publicada a última versão que funcionou.

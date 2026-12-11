@@ -109,6 +109,7 @@ img { max-width: 100%; height: auto; }
 .lead { margin: 6px 0 0; color: var(--muted); }
 .year-block { display: flex; gap: 24px; padding: 12px 0; border-top: 1px solid var(--line); }
 .year { flex: 0 0 110px; font-size: 15px; font-weight: 600; color: var(--muted); font-family: Inter, sans-serif; padding-top: 2px; }
+.group-count { display: inline-block; min-width: 22px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; text-align: center; }
 ul.plain, ul.people, ul.projects { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; }
 ul.plain li, ul.people li { margin: 0 0 6px; }
 ul.people li { color: var(--text); }
