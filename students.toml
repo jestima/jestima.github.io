@@ -23,6 +23,7 @@
 
 [[phd]]
 name          = "Wenxuan Zhu"
+title         = "Confidence-Aware On-Demand Regional LLM-Assisted Traffic Signal Control"
 institution   = "Macao Polytechnic University and Universidade de Coimbra (Dual Degree)"
 cosupervisors = ["Prof. Wei Ke"]
 status        = "ongoing"
