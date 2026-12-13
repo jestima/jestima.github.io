@@ -22,6 +22,13 @@
 # ======================== PhD students ========================
 
 [[phd]]
+name          = "Amaury Cesar Moraes de Medeiros"
+title         = "Title TBD"
+institution   = "University of Coimbra"
+cosupervisors = ["Prof. Paulo Rupino da Cunha", "Prof. João Barata"]
+status        = "ongoing"
+
+[[phd]]
 name          = "Wenxuan Zhu"
 title         = "Confidence-Aware On-Demand Regional LLM-Assisted Traffic Signal Control"
 institution   = "Macao Polytechnic University and Universidade de Coimbra (Dual Degree)"
@@ -31,35 +38,35 @@ status        = "ongoing"
 [[phd]]
 name          = "Pedro Silva"
 title         = "Evolutionary Deep Reinforcement Learning approaches for Sequential Decision Making Problems"
-institution   = "Universidade de Coimbra"
+institution   = "University of Coimbra"
 cosupervisors = ["Prof. João Correia"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Luiza Sposito"
 title         = "Data and AI governance in public administration: A framework to support data-driven decision making in local government"
-institution   = "Universidade de Coimbra"
+institution   = "University of Coimbra"
 cosupervisors = ["Prof. João Barata"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Francisco Carreira"
 title         = "Design Principles for Decentralized Semi-Autonomous Organizations (DsAOs)"
-institution   = "Universidade de Coimbra"
+institution   = "University of Coimbra"
 cosupervisors = ["Prof. Paulo Rupino da Cunha", "Prof. João Barata"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Cinthya Bittencourt"
 title         = "Ethics in Artificial Intelligence: A Practical Approach"
-institution   = "Universidade de Coimbra"
+institution   = "University of Coimbra"
 cosupervisors = ["Prof. Paulo Rupino da Cunha"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Ismael Jesus"
 title         = "Development of Intelligent Methodologies for Land Use Land Cover Change Detection"
-institution   = "Universidade de Coimbra"
+institution   = "University of Coimbra"
 cosupervisors = ["Prof. Cidália Fonte", "Prof. Alberto Cardoso"]
 status        = "ongoing"
 
