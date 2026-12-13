@@ -508,16 +508,16 @@ def student_item(st, kind):
         parts.append("<i>thesis title to be defined</i>")
     parts.append(esc(st["institution"]))
     notes = []
-    if st.get("status") == "ongoing" and kind != "phd":  # PhD students are already grouped as ongoing
-        notes.append("ongoing")
-    elif st.get("status") == "completed" and kind == "phd":
+    if st.get("status") == "completed" and kind == "phd":
         notes.append(f"successfully defended in {st['year']}" if st.get("year") else "successfully defended")
     if st.get("cosupervisors"):
         notes.append("co-supervised with " + esc(join_names(st["cosupervisors"])))
     if st.get("note"):
         notes.append(esc(st["note"]))
     note = f" (<i>{' &#8226; '.join(notes)}</i>)" if notes else ""
-    return "<li>" + ", ".join(parts) + note + "</li>"
+    # MSc theses still in progress get a tag (PhD students are already grouped as ongoing).
+    tag = ' <span class="tag tag-ongoing">Ongoing</span>' if kind == "msc" and st.get("status") == "ongoing" else ""
+    return "<li>" + ", ".join(parts) + note + tag + "</li>"
 
 
 def phd_list(phd):

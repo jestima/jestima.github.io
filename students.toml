@@ -80,6 +80,110 @@ status        = "completed"
 
 # ======================== MSc students ========================
 
+# ---- 2027 ----
+[[msc]]
+year          = 2027
+name          = "Henrique Cura"
+title         = "Automatic characterisation and classification of water consumption patterns using smart meter telemetry data"
+institution   = "DEI-UC"
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Mateus Queiroz"
+title         = "A self-assessment web tool for Decentralized Semi-Autonomous Organizations (DsAOs)"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. João Barata", "Prof. Paulo Rupino da Cunha"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Íris Sousa"
+title         = "Advancing the Mapping of Invasive Alien Plants by combining citizen science, earth observation foundation models and satellite imagery"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Diogo Duarte"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Carolina Gonçalves"
+title         = "Automatic detection of Windthrow (trees uprooted by wind) areas using publicly available satellite imagery after storm  Kristin"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Diogo Duarte"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "André Silva"
+title         = "Development and Evaluation of Intelligent Strategies for Financial Portfolios"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Cláudia Rodrigues"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Pedro Marques"
+title         = "Automatic classification of building use in urban areas using street-level imagery and geospatial data"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Catarina Silva", "Prof. Cidália Fonte"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Daniel Antunes"
+title         = "Data curation and machine learning for real-time river level forecasting in digital twin systems"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Luís de Sousa (IST-UL)"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Gabriel Alves"
+title         = "Machine Learning Models for Predicting Carbon Emissions in Transport and Logistics Operations"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Catarina Silva"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Ana Moniz Pinto"
+title         = "Automatic analysis of padel match videos for player training support"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Catarina Silva"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Miguel Francisco"
+title         = "Information system prototype for management and video analysis in padel"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. João Barata"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Thales Lopes"
+title         = "Development of AI-Based Smart Budgeting and Technological Surveillance Modules"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Catarina Silva", "Prof. Alberto Cardoso"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Michael O'Shea"
+title         = "Fire risk prediction through anomaly detection and multimodal data"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. Catarina Silva", "Prof. Alberto Cardoso"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Guilherme Maranhão"
+title         = "Developer Experience Evaluation in Software Project Management"
+institution   = "DEI-UC"
+cosupervisors = ["Prof. João Barata"]
+status        = "ongoing"
+
 # ---- 2026 ----
 
 [[msc]]
