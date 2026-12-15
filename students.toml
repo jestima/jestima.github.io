@@ -223,7 +223,6 @@ title         = "Dry Port Digital Twin"
 institution   = "DEI-UC"
 programme     = "MEI"
 cosupervisors = ["Prof. João Barata", "Prof. Paulo Rupino da Cunha"]
-status        = "ongoing"
 
 [[msc]]
 year          = 2026
@@ -232,7 +231,6 @@ title         = "Visual-Language Models for Automated Cargo Container Exterior I
 institution   = "DEI-UC"
 programme     = "MEI"
 cosupervisors = ["Prof. Alberto Cardoso"]
-status        = "ongoing"
 
 [[msc]]
 year          = 2026
@@ -241,7 +239,6 @@ title         = "Optimizing Reach Stacker Loading and Unloading Operations in Ra
 institution   = "DEI-UC"
 programme     = "MIACD"
 cosupervisors = ["Prof. Alberto Cardoso"]
-status        = "ongoing"
 
 [[msc]]
 year          = 2026
@@ -250,7 +247,6 @@ title         = "Identifying Patterns in Physiological Responses to Environmenta
 institution   = "DEI-UC"
 programme     = "MIACD"
 cosupervisors = ["Prof. Alberto Cardoso"]
-status        = "ongoing"
 
 [[msc]]
 year          = 2026
@@ -259,7 +255,6 @@ title         = "Information System for Video Capture, Management, and Visualiza
 institution   = "DEI-UC"
 programme     = "MEI"
 cosupervisors = ["Prof. João Barata"]
-status        = "ongoing"
 
 [[msc]]
 year          = 2026
@@ -268,7 +263,6 @@ title         = "Enhancing Cargo Container License Plate Recognition Using Visua
 institution   = "DEI-UC"
 programme     = "MEI"
 cosupervisors = ["Prof. Catarina Silva"]
-status        = "ongoing"
 
 [[msc]]
 year          = 2026
