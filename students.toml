@@ -7,10 +7,13 @@
 #   name          student's name                                     (required)
 #   title         thesis title (leave out if not defined yet)        (optional)
 #   institution   e.g. "DEI-UC", "IST", "Universidade de Coimbra"    (required)
+#   programme     the student's degree programme, e.g. "MEI"          (optional)
+#                 Shown by its name from [programmes] below.
 #   year          MSc: year of the thesis (groups the list)          (required for MSc)
 #                 PhD: year of the defence, once completed            (optional)
 #   cosupervisors list, e.g. ["Prof. João Barata", "Prof. Alberto Cardoso"]
 #   status        "ongoing" or "completed"                            (optional)
+#                 MSc: "ongoing" shows an Ongoing tag; leave it out once defended
 #   note          any extra remark, e.g. "Internship at WIT-Software" (optional)
 #   url           link to the thesis (title becomes a link)          (optional)
 #
@@ -19,18 +22,23 @@
 # within a year, in the order of this file.
 # ------------------------------------------------------------
 
+# ===================== Degree programmes ======================
+# Code used in "programme" = name shown on the page.
+# Add a line for each programme you use below.
+
+[programmes]
+MEI   = "MSc in Informatics Engineering"
+MES   = "MSc in Software Engineering"
+MEIG  = "MSc in Geospatial Information Engineering"
+MIA   = "MSc in Artificial Intelligence"
+MIACD = "MSc in Artificial Intelligence and Data Science"
+MECD  = "MSc in Data Science and Engineering"
+MEIC  = "MSc in Computer Science and Engineering"
+
 # ======================== PhD students ========================
 
 [[phd]]
-name          = "Amaury Cesar Moraes de Medeiros"
-title         = "Title TBD"
-institution   = "University of Coimbra"
-cosupervisors = ["Prof. Paulo Rupino da Cunha", "Prof. João Barata"]
-status        = "ongoing"
-
-[[phd]]
 name          = "Wenxuan Zhu"
-title         = "Confidence-Aware On-Demand Regional LLM-Assisted Traffic Signal Control"
 institution   = "Macao Polytechnic University and Universidade de Coimbra (Dual Degree)"
 cosupervisors = ["Prof. Wei Ke"]
 status        = "ongoing"
@@ -38,35 +46,35 @@ status        = "ongoing"
 [[phd]]
 name          = "Pedro Silva"
 title         = "Evolutionary Deep Reinforcement Learning approaches for Sequential Decision Making Problems"
-institution   = "University of Coimbra"
+institution   = "Universidade de Coimbra"
 cosupervisors = ["Prof. João Correia"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Luiza Sposito"
 title         = "Data and AI governance in public administration: A framework to support data-driven decision making in local government"
-institution   = "University of Coimbra"
+institution   = "Universidade de Coimbra"
 cosupervisors = ["Prof. João Barata"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Francisco Carreira"
 title         = "Design Principles for Decentralized Semi-Autonomous Organizations (DsAOs)"
-institution   = "University of Coimbra"
+institution   = "Universidade de Coimbra"
 cosupervisors = ["Prof. Paulo Rupino da Cunha", "Prof. João Barata"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Cinthya Bittencourt"
 title         = "Ethics in Artificial Intelligence: A Practical Approach"
-institution   = "University of Coimbra"
+institution   = "Universidade de Coimbra"
 cosupervisors = ["Prof. Paulo Rupino da Cunha"]
 status        = "ongoing"
 
 [[phd]]
 name          = "Ismael Jesus"
 title         = "Development of Intelligent Methodologies for Land Use Land Cover Change Detection"
-institution   = "University of Coimbra"
+institution   = "Universidade de Coimbra"
 cosupervisors = ["Prof. Cidália Fonte", "Prof. Alberto Cardoso"]
 status        = "ongoing"
 
@@ -86,6 +94,7 @@ year          = 2027
 name          = "Henrique Cura"
 title         = "Automatic characterisation and classification of water consumption patterns using smart meter telemetry data"
 institution   = "DEI-UC"
+programme     = "MEI"
 status        = "ongoing"
 
 [[msc]]
@@ -93,6 +102,7 @@ year          = 2027
 name          = "Mateus Queiroz"
 title         = "A self-assessment web tool for Decentralized Semi-Autonomous Organizations (DsAOs)"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata", "Prof. Paulo Rupino da Cunha"]
 status        = "ongoing"
 
@@ -101,6 +111,7 @@ year          = 2027
 name          = "Íris Sousa"
 title         = "Advancing the Mapping of Invasive Alien Plants by combining citizen science, earth observation foundation models and satellite imagery"
 institution   = "DEI-UC"
+programme     = "MIACD"
 cosupervisors = ["Prof. Diogo Duarte"]
 status        = "ongoing"
 
@@ -109,6 +120,7 @@ year          = 2027
 name          = "Carolina Gonçalves"
 title         = "Automatic detection of Windthrow (trees uprooted by wind) areas using publicly available satellite imagery after storm  Kristin"
 institution   = "DEI-UC"
+programme     = "MIACD"
 cosupervisors = ["Prof. Diogo Duarte"]
 status        = "ongoing"
 
@@ -117,6 +129,7 @@ year          = 2027
 name          = "André Silva"
 title         = "Development and Evaluation of Intelligent Strategies for Financial Portfolios"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Cláudia Rodrigues"]
 status        = "ongoing"
 
@@ -125,6 +138,7 @@ year          = 2027
 name          = "Pedro Marques"
 title         = "Automatic classification of building use in urban areas using street-level imagery and geospatial data"
 institution   = "DEI-UC"
+programme     = "MIA"
 cosupervisors = ["Prof. Catarina Silva", "Prof. Cidália Fonte"]
 status        = "ongoing"
 
@@ -133,6 +147,7 @@ year          = 2027
 name          = "Daniel Antunes"
 title         = "Data curation and machine learning for real-time river level forecasting in digital twin systems"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Luís de Sousa (IST-UL)"]
 status        = "ongoing"
 
@@ -141,6 +156,7 @@ year          = 2027
 name          = "Gabriel Alves"
 title         = "Machine Learning Models for Predicting Carbon Emissions in Transport and Logistics Operations"
 institution   = "DEI-UC"
+programme     = "MIACD"
 cosupervisors = ["Prof. Catarina Silva"]
 status        = "ongoing"
 
@@ -149,6 +165,7 @@ year          = 2027
 name          = "Ana Moniz Pinto"
 title         = "Automatic analysis of padel match videos for player training support"
 institution   = "DEI-UC"
+programme     = "MIACD"
 cosupervisors = ["Prof. Catarina Silva"]
 status        = "ongoing"
 
@@ -157,6 +174,7 @@ year          = 2027
 name          = "Miguel Francisco"
 title         = "Information system prototype for management and video analysis in padel"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata"]
 status        = "ongoing"
 
@@ -165,6 +183,7 @@ year          = 2027
 name          = "Thales Lopes"
 title         = "Development of AI-Based Smart Budgeting and Technological Surveillance Modules"
 institution   = "DEI-UC"
+programme     = "MIACD"
 cosupervisors = ["Prof. Catarina Silva", "Prof. Alberto Cardoso"]
 status        = "ongoing"
 
@@ -173,6 +192,7 @@ year          = 2027
 name          = "Michael O'Shea"
 title         = "Fire risk prediction through anomaly detection and multimodal data"
 institution   = "DEI-UC"
+programme     = "MIA"
 cosupervisors = ["Prof. Catarina Silva", "Prof. Alberto Cardoso"]
 status        = "ongoing"
 
@@ -181,7 +201,17 @@ year          = 2027
 name          = "Guilherme Maranhão"
 title         = "Developer Experience Evaluation in Software Project Management"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2027
+name          = "Eduardo Alves"
+title         = "Integrated AI System for Video Footage Analysis in Padel"
+institution   = "DEI-UC"
+programme     = "MEI"
+cosupervisors = ["Prof. Catarina Silva"]
 status        = "ongoing"
 
 # ---- 2026 ----
@@ -191,49 +221,62 @@ year          = 2026
 name          = "José Coutinho"
 title         = "Dry Port Digital Twin"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata", "Prof. Paulo Rupino da Cunha"]
+status        = "ongoing"
 
 [[msc]]
 year          = 2026
 name          = "José Cordeiro"
 title         = "Visual-Language Models for Automated Cargo Container Exterior Inspection"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Alberto Cardoso"]
+status        = "ongoing"
 
 [[msc]]
 year          = 2026
 name          = "Gustavo Sousa"
 title         = "Optimizing Reach Stacker Loading and Unloading Operations in Rail Terminals to Minimize Empty Movements"
 institution   = "DEI-UC"
+programme     = "MIACD"
 cosupervisors = ["Prof. Alberto Cardoso"]
+status        = "ongoing"
 
 [[msc]]
 year          = 2026
 name          = "Afonso Rodrigues"
 title         = "Identifying Patterns in Physiological Responses to Environmental Conditions Using Wearable Data Analytics"
 institution   = "DEI-UC"
+programme     = "MIACD"
 cosupervisors = ["Prof. Alberto Cardoso"]
+status        = "ongoing"
 
 [[msc]]
 year          = 2026
 name          = "João Barbosa"
 title         = "Information System for Video Capture, Management, and Visualization in Padel"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata"]
-
-[[msc]]
-year          = 2026
-name          = "Eduardo Alves"
-title         = "Integrated AI System for Video Footage Analysis in Padel"
-institution   = "DEI-UC"
-cosupervisors = ["Prof. Catarina Silva"]
+status        = "ongoing"
 
 [[msc]]
 year          = 2026
 name          = "Gonçalo Santos"
 title         = "Enhancing Cargo Container License Plate Recognition Using Visual Language Models"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Catarina Silva"]
+status        = "ongoing"
+
+[[msc]]
+year          = 2026
+name          = "Bernardo Almeida"
+title         = "Smart Berth Planning for commercial ports"
+institution   = "DEI-UC"
+programme     = "MIACD"
+cosupervisors = ["Prof. Alberto Cardoso"]
 
 # ---- 2025 ----
 
@@ -242,20 +285,7 @@ year          = 2025
 name          = "Ana Oliveira"
 title         = "Smart rail handling in dry ports"
 institution   = "DEI-UC"
-cosupervisors = ["Prof. Alberto Cardoso"]
-
-[[msc]]
-year          = 2025
-name          = "Diogo Flórido"
-title         = "OpenStreetMap VR viewer"
-institution   = "DEI-UC"
-cosupervisors = ["Prof. Jorge Cardoso"]
-
-[[msc]]
-year          = 2025
-name          = "Bernardo Almeida"
-title         = "Smart Berth Planning for commercial ports"
-institution   = "DEI-UC"
+programme     = "MECD"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -263,6 +293,7 @@ year          = 2025
 name          = "José Silva"
 title         = "Development of an intelligent system for forest fire risk forecasting"
 institution   = "DEI-UC"
+programme     = "MECD"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -270,6 +301,7 @@ year          = 2025
 name          = "Diogo Fontes"
 title         = "Automatic container damage detection"
 institution   = "DEI-UC"
+programme     = "MECD"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -277,6 +309,7 @@ year          = 2025
 name          = "Miguel Pedroso"
 title         = "Aplicação móvel para apoio ao bem-estar animal com sistemas de informação geográfica"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata"]
 
 [[msc]]
@@ -284,6 +317,7 @@ year          = 2025
 name          = "Luiza Sposito"
 title         = "Architecture and prototype for an information system supporting animal welfare"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata"]
 
 # ---- 2024 ----
@@ -293,6 +327,7 @@ year          = 2024
 name          = "André Graça"
 title         = "Blockchain-based Volunteered Geographic Information System"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Paulo Rupino da Cunha"]
 
 [[msc]]
@@ -300,6 +335,7 @@ year          = 2024
 name          = "David Palaio"
 title         = "Sistema de informação de apoio ao bem-estar animal com aplicações móveis e sistemas de informação geográfica"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. João Barata"]
 
 [[msc]]
@@ -307,6 +343,7 @@ year          = 2024
 name          = "Gonçalo Correia"
 title         = "Smart rail handling with park optimization"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -314,6 +351,7 @@ year          = 2024
 name          = "Henrique Calhau"
 title         = "Digital Twins for commercial ports"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -321,6 +359,7 @@ year          = 2024
 name          = "Francisco Carreira"
 title         = "Digital transformation of dry ports and transportation with Blockchain"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Paulo Rupino da Cunha", "Prof. João Barata"]
 
 [[msc]]
@@ -328,6 +367,7 @@ year          = 2024
 name          = "Joana Antunes"
 title         = "Architecture and prototype for dry port digital twin"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Paulo Rupino da Cunha", "Prof. João Barata"]
 
 [[msc]]
@@ -335,6 +375,7 @@ year          = 2024
 name          = "João Geirinhas"
 title         = "Enhancing Container Management with Automatic License Plate and label Identification using Computer Vision"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Catarina Silva"]
 
 [[msc]]
@@ -349,6 +390,7 @@ year          = 2024
 name          = "Nuno Pires"
 title         = "Desenvolvimento de sistema inteligente para localização e monitorização de incêndios florestais"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -365,6 +407,7 @@ year          = 2023
 name          = "Afonso Magalhães"
 title         = "Smart Berth Planning for commercial ports"
 institution   = "DEI-UC"
+programme     = "MECD"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -372,6 +415,7 @@ year          = 2023
 name          = "Hugo Prata"
 title         = "Desenvolvimento de sistema inteligente para localização e monitorização de incêndios florestais"
 institution   = "DEI-UC"
+programme     = "MEI"
 cosupervisors = ["Prof. Alberto Cardoso"]
 
 [[msc]]
@@ -379,6 +423,7 @@ year          = 2023
 name          = "Nuno Silva"
 title         = "Prototype Blockchain Loyalty Platform"
 institution   = "DEI-UC"
+programme     = "MEI"
 note          = "Internship at WIT-Software"
 
 [[msc]]
@@ -402,14 +447,6 @@ title         = "Object detection"
 institution   = "IADE-UE"
 cosupervisors = ["Prof. Edirlei Lima"]
 
-[[msc]]
-year          = 2023
-name          = "Catarina Gatinho"
-title       = "Toponym disambiguation with contextual embeddings"
-institution   = "IST"
-cosupervisors = ["Prof. Bruno Martins"]
-url           = "https://scholar.tecnico.ulisboa.pt/records/EkNv2OFfUqCelSwzTlZnhT-xnej-Yca6qlIX"
-
 # ---- 2022 ----
 
 [[msc]]
@@ -423,6 +460,13 @@ cosupervisors = ["Prof. Bruno Martins"]
 year          = 2022
 name          = "Miguel Gonçalves"
 title         = "Transformer Models for Remote Sensing Image Segmentation"
+institution   = "IST"
+cosupervisors = ["Prof. Bruno Martins"]
+
+[[msc]]
+year          = 2022
+name          = "Catarina Gatinho"
+# title       = "..."   ← thesis title missing
 institution   = "IST"
 cosupervisors = ["Prof. Bruno Martins"]
 
@@ -483,7 +527,6 @@ name          = "João Barata"
 title         = "Deep Learning for Remote Sensing Image Captioning"
 institution   = "IST"
 cosupervisors = ["Prof. Bruno Martins"]
-url           = "https://scholar.tecnico.ulisboa.pt/records/CKQd4fIaej22zngSnv3qoBXRfnBXeQDOKvF2"
 
 # ---- 2020 ----
 
@@ -499,6 +542,7 @@ year          = 2020
 name          = "Jorge Marques"
 title         = "GeoPortal de Recursos Digitais no Domínio da Gestão da Água"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Alberto Silva"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-a/dissertacao/1972678479054953"
 
@@ -507,14 +551,23 @@ year          = 2020
 name          = "Bruno Magalhães"
 title         = "Integração de dados para construção de gazetteers"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-a/dissertacao/1128253548922122"
+
+[[msc]]
+year          = 2020
+name          = "Marcos Barata"
+title         = "Hybrid Approaches for Spatial Data Interpolation"
+institution   = "IST"
+cosupervisors = ["Prof. Bruno Martins"]
 
 [[msc]]
 year          = 2020
 name          = "Henrique Almeida"
 title         = "Mapping Urban Areas Leveraging the Analysis of Ground-Level Imagery with Convolutional Neural Networks"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-t/dissertacao/846778572212446"
 
@@ -523,6 +576,7 @@ year          = 2020
 name          = "Mário Cardoso"
 title         = "Deep Learning for Time Series Forecasting"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-a/dissertacao/1128253548922121"
 
@@ -531,6 +585,7 @@ year          = 2020
 name          = "Tomás de Oliveira"
 title         = "Deep learning para classificação de diagramas para peças de cerâmica recuperadas em intervenções arqueológicas"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-t/dissertacao/1128253548921986"
 
@@ -541,13 +596,13 @@ year          = 2019
 name          = "Cinthya Bittencourt"
 title         = "Open government data and the awareness of public investment"
 institution   = "Universidade Europeia"
-url           = "https://comum.rcaap.pt/entities/publication/c92f40af-ab5e-4178-8986-9cbb55e9a241"
 
 [[msc]]
 year          = 2019
 name          = "Ana Bárbara Cardoso"
 title         = "Toponym Resolution in Text"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-a/dissertacao/1128253548921944"
 
@@ -556,6 +611,7 @@ year          = 2019
 name          = "Maria Dias"
 title         = "Semantic Segmentation and Colorization of Grayscale Aerial Imagery with W-Net Models"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-a/dissertacao/846778572212170"
 
@@ -564,5 +620,6 @@ year          = 2019
 name          = "Jorge Pereira"
 title         = "Classifying Geo-Referenced Photos and Segmenting Satellite Imagery for the Assessment of Flood Severity"
 institution   = "IST"
+programme     = "MEIC"
 cosupervisors = ["Prof. Bruno Martins"]
 url           = "https://fenix.tecnico.ulisboa.pt/cursos/meic-a/dissertacao/846778572212157"

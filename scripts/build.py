@@ -480,6 +480,9 @@ def load_toml(path):
 def load_students():
     data = load_toml(STUDENTS)
     phd, msc = data.get("phd", []), data.get("msc", [])
+    programmes = data.get("programmes", {})
+    if not isinstance(programmes, dict):
+        raise BuildError("students.toml: [programmes] must be a table of ACRONYM = \"Full name\" lines")
     for kind, items in (("phd", phd), ("msc", msc)):
         for i, st in enumerate(items, 1):
             who = st.get("name", f"{kind} entry #{i}")
@@ -492,35 +495,43 @@ def load_students():
                 raise BuildError(f'students.toml: [[{kind}]] {who}: status must be "ongoing" or "completed"')
             if not isinstance(st.get("cosupervisors", []), list):
                 raise BuildError(f'students.toml: [[{kind}]] {who}: cosupervisors must be a list, e.g. ["Prof. A"]')
-    return phd, msc
+    unknown = sorted({st["programme"] for st in phd + msc if st.get("programme") and st["programme"] not in programmes})
+    if unknown:
+        print("Warning: programme codes not in [programmes] (shown as typed): " + ", ".join(unknown), file=sys.stderr)
+    return phd, msc, programmes
 
 
 def join_names(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def student_item(st, kind):
-    parts = [esc(st["name"])]
+def student_item(st, kind, programmes=None):
+    """Two lines: name — title [Ongoing] / programme · institution · co-supervisors · note."""
+    programmes = programmes or {}
+    tidy = lambda v: re.sub(r"\s+", " ", str(v)).strip()
+    head = f"<strong>{esc(tidy(st['name']))}</strong>"
     if st.get("title"):
-        title = f"<i>{esc(st['title'])}</i>"
-        parts.append(f'<a href="{esc(st["url"])}">{title}</a>' if st.get("url") else title)
+        t = esc(tidy(st["title"]))
+        head += " — " + (f'<a href="{esc(st["url"])}">{t}</a>' if st.get("url") else t)
     elif kind == "phd" and st.get("status") == "ongoing":
-        parts.append("<i>thesis title to be defined</i>")
-    parts.append(esc(st["institution"]))
-    notes = []
+        head += ' — <span class="tbd">thesis title to be defined</span>'
+    if kind == "msc" and st.get("status") == "ongoing":
+        head += ' <span class="tag tag-ongoing">Ongoing</span>'
+    meta = []
+    if st.get("programme"):
+        meta.append(esc(programmes.get(st["programme"], st["programme"])))
+    meta.append(esc(tidy(st["institution"])))
     if st.get("status") == "completed" and kind == "phd":
-        notes.append(f"successfully defended in {st['year']}" if st.get("year") else "successfully defended")
+        meta.append(f"Defended in {st['year']}" if st.get("year") else "Defended")
     if st.get("cosupervisors"):
-        notes.append("co-supervised with " + esc(join_names(st["cosupervisors"])))
+        meta.append("Co\u2011supervised with " + esc(join_names(st["cosupervisors"])))
     if st.get("note"):
-        notes.append(esc(st["note"]))
-    note = f" (<i>{' &#8226; '.join(notes)}</i>)" if notes else ""
-    # MSc theses still in progress get a tag (PhD students are already grouped as ongoing).
-    tag = ' <span class="tag tag-ongoing">Ongoing</span>' if kind == "msc" and st.get("status") == "ongoing" else ""
-    return "<li>" + ", ".join(parts) + note + tag + "</li>"
+        meta.append(esc(tidy(st["note"])))
+    return (f'<li class="person"><span class="person-head">{head}</span>'
+            f'<span class="person-meta">{" · ".join(meta)}</span></li>')
 
 
-def phd_list(phd):
+def phd_list(phd, programmes=None):
     """Two groups, laid out like the MSc year blocks: ongoing first, then completed (newest first)."""
     ongoing = [s for s in phd if s.get("status") != "completed"]
     done = sorted((s for s in phd if s.get("status") == "completed"), key=lambda s: -int(s.get("year", 0)))
@@ -529,18 +540,18 @@ def phd_list(phd):
         if not group:
             continue
         out.append(f'<div class="year-block">\n\t<h3 class="year">{label} <span class="group-count">{len(group)}</span></h3>\n\t<ul class="people">')
-        out += ["\t\t" + student_item(s, "phd") for s in group]
+        out += ["\t\t" + student_item(s, "phd", programmes) for s in group]
         out.append("\t</ul>\n</div>")
     return "\n".join(out)
 
 
-def msc_list(msc):
+def msc_list(msc, programmes=None):
     years = sorted({int(s["year"]) for s in msc}, reverse=True)
     out = []
     for y in years:
         group = [s for s in msc if int(s["year"]) == y]
         out.append(f'<div class="year-block">\n\t<h3 class="year">{y} <span class="group-count">{len(group)}</span></h3>\n\t<ul class="people">')
-        out += ["\t\t" + student_item(s, "msc") for s in group]
+        out += ["\t\t" + student_item(s, "msc", programmes) for s in group]
         out.append("\t</ul>\n</div>")
     return "\n".join(out)
 
@@ -564,6 +575,8 @@ def explain_acronyms(content):
     in the course list, e.g. "(MEI, MES)", in <abbr title="..."> using that glossary."""
     def per_section(m):
         sec = m.group(0)
+        if '<dl class="glossary">' not in sec:
+            return sec
         terms = dict(re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", sec, flags=re.S))
         if not terms:
             return sec
@@ -611,10 +624,10 @@ def build():
     today = datetime.date.today()
 
     projects = load_projects()
-    phd, msc = load_students()
+    phd, msc, programmes = load_students()
     values = {
-        "PHD_LIST": phd_list(phd),
-        "MSC_LIST": msc_list(msc),
+        "PHD_LIST": phd_list(phd, programmes),
+        "MSC_LIST": msc_list(msc, programmes),
         "PROJECTS_HOME": project_tiles(projects),
         "PROJECTS_ONGOING": project_list(projects, "ongoing"),
         "PROJECTS_CLOSED": project_list(projects, "closed"),

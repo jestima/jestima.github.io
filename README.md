@@ -71,7 +71,9 @@ lista "News" para o topo e altera a data e o texto.
 Os mestrados são agrupados por `year`; os doutoramentos em curso aparecem
 primeiro e os concluídos depois. Quando um doutoramento termina, muda
 `status = "ongoing"` para `status = "completed"` e junta `year = 2027`. Os
-números de alunos na página inicial atualizam-se sozinhos.
+números de alunos na página inicial atualizam-se sozinhos. O campo `programme`
+indica o mestrado ou doutoramento (por exemplo `programme = "MEI"`); o nome que
+aparece na página vem da secção `[programmes]` do topo do ficheiro.
 
 **Pôr o CV.** Guarda o PDF como `files/CV_Jacinto_Estima.pdf`. O botão
 "CV (PDF)" e o link no menu aparecem automaticamente no próximo build.
