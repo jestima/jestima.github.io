@@ -228,7 +228,7 @@ title         = "Dry Port Digital Twin"
 institution   = "DEI-UC"
 programme     = "MEI"
 cosupervisors = ["Prof. João Barata", "Prof. Paulo Rupino da Cunha"]
-url           = ""
+url           = "https://hdl.handle.net/10316/124826"
 
 [[msc]]
 year          = 2026
@@ -237,7 +237,7 @@ title         = "Visual-Language Models for Automated Cargo Container Exterior I
 institution   = "DEI-UC"
 programme     = "MEI"
 cosupervisors = ["Prof. Alberto Cardoso"]
-url           = ""
+url           = "https://hdl.handle.net/10316/124773"
 
 [[msc]]
 year          = 2026
